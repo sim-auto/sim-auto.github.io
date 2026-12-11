@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автосервис в центре Сима — СИМ АВТО | ул. Железнодорожная, 75</title>
+  <meta name="description" content="Автосервис СИМ АВТО в центре Сима (ул. Железнодорожная, 75). Техническое обслуживание, замена моторного масла и фильтров, компьютерная диагностика, диагностика подвески и ремонт ходовой части для легковых автомобилей всех марок. Телефон: +7 (982) 312-77-03." />
+
+  <!-- Google Fonts: Unbounded & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            carbon: '#111315',
+            graphite: '#181B1F',
+            graphiteLight: '#22262A',
+            borderDark: '#2A2F36',
+            emeraldTech: '#00C875',
+            emeraldHover: '#00E083',
+            deepBlack: '#090B0C',
+            coldWhite: '#F8FAFC',
+            lightSlate: '#E2E8F0',
+            mutedSlate: '#CBD5E1',
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            emeraldGlow: '0 0 32px rgba(0, 200, 117, 0.22)',
+            cardDark: '0 18px 44px -12px rgba(0, 0, 0, 0.75)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-carbon text-coldWhite font-sans antialiased selection:bg-emeraldTech selection:text-deepBlack overflow-x-hidden pb-20 sm:pb-0">
+
+  <!-- Уведомление (Toast) для копирования номера и координат -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-graphiteLight border border-emeraldTech/70 text-coldWhite px-5 py-3.5 rounded-2xl shadow-cardDark flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emeraldTech shrink-0"></span>
+    <span id="toastText" class="text-sm font-medium text-coldWhite">Скопировано в буфер обмена</span>
+  </div>
+
+  <!-- 1. ЛИПКАЯ НАВИГАЦИЯ (STICKY HEADER) -->
+  <header class="sticky top-0 z-40 bg-carbon/95 backdrop-blur-md border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- Логотип: Концепция №1 «Линия точности» -->
+        <a href="#top" class="flex items-center gap-3.5 group focus:outline-none shrink-0">
+          <svg class="w-12 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип СИМ АВТО">
+            <!-- Силуэт крыши и стоек -->
+            <path d="M24 33L38 14C41 10 46 8 52 8H68C74 8 79 10 82 14L96 33" stroke="#00C875" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Зеркала -->
+            <path d="M13 31L23 33M107 31L97 33" stroke="#00C875" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Линия лобового стекла -->
+            <path d="M35 28H85" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Капот и контур кузова -->
+            <path d="M15 44C15 37 20 33 27 33H93C100 33 105 37 105 44V56C105 59 103 61 100 61H91C88 61 86 59 86 56V54H34V56C34 59 32 61 29 61H20C17 61 15 59 15 56V44Z" stroke="#00C875" stroke-width="4.5" stroke-linejoin="round"/>
+            <!-- Оптика -->
+            <path d="M23 43L36 46H23V43Z" fill="#F8FAFC"/>
+            <path d="M97 43L84 46H97V43Z" fill="#F8FAFC"/>
+            <!-- Решетка радиатора -->
+            <path d="M44 43H76L72 52H48L44 43Z" stroke="#F8FAFC" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <div class="flex flex-col">
+            <span data-brand-name class="font-display font-extrabold text-lg sm:text-xl tracking-wide text-coldWhite leading-none">СИМ АВТО</span>
+            <span class="text-[11px] font-medium tracking-[0.16em] text-mutedSlate uppercase mt-1">Автосервис • г. Сим</span>
+          </div>
+        </a>
+
+        <!-- Десктоп навигация -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-lightSlate">
+          <a href="#services" class="hover:text-emeraldTech transition-colors">Услуги</a>
+          <a href="#principles" class="hover:text-emeraldTech transition-colors">Принципы</a>
+          <a href="#faq" class="hover:text-emeraldTech transition-colors">Вопросы</a>
+          <a href="#contacts" class="hover:text-emeraldTech transition-colors">Контакты</a>
+        </nav>
+
+        <!-- Кнопка звонка в шапке -->
+        <div class="hidden sm:flex items-center">
+          <a data-phone-link href="tel:+79823127703" class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldTech hover:bg-emeraldHover text-deepBlack font-display font-bold text-xs tracking-wide transition-all shadow-emeraldGlow">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>Позвонить: <span data-phone-display>+7 (982) 312-77-03</span></span>
+          </a>
+        </div>
+
+        <!-- Кнопка мобильного меню -->
+        <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-graphite border border-borderDark text-coldWhite hover:border-emeraldTech/60 transition-colors">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-graphite border-b border-borderDark px-4 pt-3 pb-6 space-y-2">
+      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-coldWhite hover:bg-graphiteLight">Услуги</a>
+      <a href="#principles" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-coldWhite hover:bg-graphiteLight">Принципы</a>
+      <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-coldWhite hover:bg-graphiteLight">Вопросы</a>
+      <a href="#contacts" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-coldWhite hover:bg-graphiteLight">Контакты</a>
+      <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a data-phone-link href="tel:+79823127703" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-emeraldTech text-deepBlack font-display font-bold text-xs sm:text-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span>Позвонить: <span data-phone-display>+7 (982) 312-77-03</span></span>
+        </a>
+        <a data-yandex-link href="https://yandex.ru/maps/org/sim_avto/60717031096/?ll=57.695565%2C54.999573&z=16" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-graphiteLight border border-borderDark text-sm font-semibold text-coldWhite">
+          Открыть в Яндекс Картах
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. ПЕРВЫЙ ЭКРАН (HERO SECTION) -->
+  <section id="top" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+    <!-- Декоративная сетка и мягкое свечение -->
+    <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: radial-gradient(rgba(0, 200, 117, 0.25) 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-emeraldTech/12 blur-[130px] rounded-full pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <!-- Бейдж локации -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-graphite border border-emeraldTech/40 mb-6">
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldTech opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldTech"></span>
+          </span>
+          <span class="text-xs sm:text-sm font-semibold text-coldWhite">г. Сим • ул. Железнодорожная, 75 • Географический центр города</span>
+        </div>
+
+        <!-- Главный заголовок H1 -->
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.15] tracking-tight text-coldWhite">
+          Автосервис в центре Сима — <span class="text-emeraldTech">СИМ АВТО</span>
+        </h1>
+
+        <!-- Подзаголовок -->
+        <p class="mt-6 text-base sm:text-lg lg:text-xl text-lightSlate leading-[1.65] max-w-3xl">
+          Плановое ТО, замена моторного масла и фильтров, компьютерная диагностика, диагностика и ремонт ходовой части для легковых автомобилей любых марок. Удобный асфальтированный заезд в центре города и 2 оборудованных поста.
+        </p>
+
+        <!-- Кнопки действий -->
+        <div class="mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4">
+          <a data-phone-link href="tel:+79823127703" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-emeraldTech hover:bg-emeraldHover text-deepBlack font-display font-bold text-sm sm:text-base transition-all shadow-emeraldGlow">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>Позвонить <span data-phone-display>+7 (982) 312-77-03</span></span>
+          </a>
+
+          <button id="heroCopyPhoneBtn" type="button" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-graphite hover:bg-graphiteLight border border-borderDark hover:border-emeraldTech/50 text-coldWhite font-semibold text-sm sm:text-base transition-all">
+            <svg class="w-5 h-5 text-emeraldTech shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span>Скопировать номер</span>
+          </button>
+
+          <a data-yandex-link href="https://yandex.ru/maps/org/sim_avto/60717031096/?ll=57.695565%2C54.999573&z=16" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-graphite hover:bg-graphiteLight border border-borderDark hover:border-emeraldTech/50 text-coldWhite font-semibold text-sm sm:text-base transition-all">
+            <svg class="w-5 h-5 text-emeraldTech shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Открыть в Яндекс Картах</span>
+          </a>
+        </div>
+
+        <!-- 4 фактических преимущества на карточках #181B1F -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-graphite border border-borderDark rounded-2xl p-5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-emeraldTech">Расположение</span>
+            <p class="mt-1.5 font-display font-bold text-base text-coldWhite">Центр города и асфальт</p>
+            <p class="mt-1.5 text-sm text-lightSlate leading-[1.65]">Удобный заезд на ул. Железнодорожная, 75</p>
+          </div>
+
+          <div class="bg-graphite border border-borderDark rounded-2xl p-5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-emeraldTech">Оснащение</span>
+            <p class="mt-1.5 font-display font-bold text-base text-coldWhite">2 оборудованных поста</p>
+            <p class="mt-1.5 text-sm text-lightSlate leading-[1.65]">Две смотровые ямы для осмотра и ремонта</p>
+          </div>
+
+          <div class="bg-graphite border border-borderDark rounded-2xl p-5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-emeraldTech">Мультибренд</span>
+            <p class="mt-1.5 font-display font-bold text-base text-coldWhite">Все легковые марки</p>
+            <p class="mt-1.5 text-sm text-lightSlate leading-[1.65]">Отечественные авто и популярные иномарки</p>
+          </div>
+
+          <div class="bg-graphite border border-borderDark rounded-2xl p-5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-emeraldTech">Честный расчёт</span>
+            <p class="mt-1.5 font-display font-bold text-base text-coldWhite">Цена до начала работ</p>
+            <p class="mt-1.5 text-sm text-lightSlate leading-[1.65]">Согласовываем перечень и стоимость заранее</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. УСЛУГИ И НАПРАВЛЕНИЯ -->
+  <section id="services" class="py-16 sm:py-24 border-t border-borderDark bg-graphite/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Заголовок и вкладки фильтрации -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-emeraldTech">Направления работы</span>
+          <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-coldWhite">Услуги и направления</h2>
+          <p class="mt-3 text-base text-lightSlate max-w-2xl leading-[1.65]">
+            Итоговая стоимость работ зависит от марки, модели и конструктивных особенностей автомобиля и всегда согласовывается до начала ремонта.
+          </p>
+        </div>
+
+        <!-- Вкладки категорий -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Фильтр услуг">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emeraldTech text-deepBlack transition-all">
+            Все
+          </button>
+          <button type="button" data-filter="to" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-lightSlate hover:text-coldWhite border border-borderDark transition-all">
+            ТО и масло
+          </button>
+          <button type="button" data-filter="chassis" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-lightSlate hover:text-coldWhite border border-borderDark transition-all">
+            Ходовая часть
+          </button>
+          <button type="button" data-filter="diag" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-lightSlate hover:text-coldWhite border border-borderDark transition-all">
+            Диагностика
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка из 6 чистых карточек услуг без кнопок с номером телефона -->
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+        <!-- 1. Техническое обслуживание автомобилей -->
+        <article data-category="to" class="service-card bg-graphite border border-borderDark hover:border-emeraldTech/60 rounded-2xl p-6 sm:p-7 transition-all shadow-cardDark">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-carbon border border-emeraldTech/40 flex items-center justify-center text-emeraldTech">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-carbon text-lightSlate border border-borderDark">ТО и масло</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-coldWhite">Техническое обслуживание автомобилей</h3>
+          <p class="mt-2.5 text-sm text-mutedSlate leading-[1.6]">
+            Плановое ТО для поддержания надёжной ежедневной работы легкового автомобиля.
+          </p>
+          <ul class="mt-4 pt-4 border-t border-borderDark/80 space-y-2.5 text-sm text-lightSlate leading-[1.6]">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Проверка уровня и состояния технических жидкостей</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Осмотр регламентных узлов и приводных элементов</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Плановая замена расходников по пробегу</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 2. Замена моторного масла и фильтров -->
+        <article data-category="to" class="service-card bg-graphite border border-borderDark hover:border-emeraldTech/60 rounded-2xl p-6 sm:p-7 transition-all shadow-cardDark">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-carbon border border-emeraldTech/40 flex items-center justify-center text-emeraldTech">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-carbon text-lightSlate border border-borderDark">ТО и масло</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-coldWhite">Замена моторного масла и фильтров</h3>
+          <p class="mt-2.5 text-sm text-mutedSlate leading-[1.6]">
+            Аккуратная замена масла и фильтрующих элементов на оборудованной смотровой яме.
+          </p>
+          <ul class="mt-4 pt-4 border-t border-borderDark/80 space-y-2.5 text-sm text-lightSlate leading-[1.6]">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Замена моторного масла и масляного фильтра</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Замена воздушного и салонного фильтров</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Контроль герметичности сливной пробки и отсутствие подтёков</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 3. Обслуживание и ремонт ходовой части -->
+        <article data-category="chassis" class="service-card bg-graphite border border-borderDark hover:border-emeraldTech/60 rounded-2xl p-6 sm:p-7 transition-all shadow-cardDark">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-carbon border border-emeraldTech/40 flex items-center justify-center text-emeraldTech">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-carbon text-lightSlate border border-borderDark">Ходовая часть</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-coldWhite">Обслуживание и ремонт ходовой части</h3>
+          <p class="mt-2.5 text-sm text-mutedSlate leading-[1.6]">
+            Устранение стуков, люфтов и износа элементов подвески и тормозной системы.
+          </p>
+          <ul class="mt-4 pt-4 border-t border-borderDark/80 space-y-2.5 text-sm text-lightSlate leading-[1.6]">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Замена стоек и втулок стабилизатора, рычагов</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Замена сайлентблоков и шаровых опор</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Замена тормозных колодок и обслуживание узлов</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 4. Компьютерная диагностика автомобилей -->
+        <article data-category="diag" class="service-card bg-graphite border border-borderDark hover:border-emeraldTech/60 rounded-2xl p-6 sm:p-7 transition-all shadow-cardDark">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-carbon border border-emeraldTech/40 flex items-center justify-center text-emeraldTech">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-carbon text-lightSlate border border-borderDark">Диагностика</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-coldWhite">Компьютерная диагностика автомобилей</h3>
+          <p class="mt-2.5 text-sm text-mutedSlate leading-[1.6]">
+            Проверка электронных систем автомобиля с понятной расшифровкой результатов.
+          </p>
+          <ul class="mt-4 pt-4 border-t border-borderDark/80 space-y-2.5 text-sm text-lightSlate leading-[1.6]">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Считывание и расшифровка ошибок электронных блоков</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Проверка рабочих параметров двигателя и датчиков</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Рекомендации по устранению выявленных неисправностей</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 5. Диагностика подвески -->
+        <article data-category="diag" class="service-card bg-graphite border border-borderDark hover:border-emeraldTech/60 rounded-2xl p-6 sm:p-7 transition-all shadow-cardDark">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-carbon border border-emeraldTech/40 flex items-center justify-center text-emeraldTech">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-carbon text-lightSlate border border-borderDark">Диагностика</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-coldWhite">Диагностика подвески</h3>
+          <p class="mt-2.5 text-sm text-mutedSlate leading-[1.6]">
+            Дефектовка ходовой части перед ремонтом, сменой сезона или дальней поездкой.
+          </p>
+          <ul class="mt-4 pt-4 border-t border-borderDark/80 space-y-2.5 text-sm text-lightSlate leading-[1.6]">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Осмотр ходовой на смотровой яме</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Проверка люфтов и степени износа элементов подвески</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Понятный перечень рекомендаций: что менять сразу, а что позже</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 6. Развитие направлений -->
+        <article data-category="to" class="service-card bg-graphite border border-borderDark hover:border-emeraldTech/60 rounded-2xl p-6 sm:p-7 transition-all shadow-cardDark">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-carbon border border-emeraldTech/40 flex items-center justify-center text-emeraldTech">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-carbon text-lightSlate border border-borderDark">Развитие</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-coldWhite">Развитие направлений</h3>
+          <p class="mt-2.5 text-sm text-mutedSlate leading-[1.6]">
+            Последовательно расширяем перечень работ по мере развития автосервиса.
+          </p>
+          <ul class="mt-4 pt-4 border-t border-borderDark/80 space-y-2.5 text-sm text-lightSlate leading-[1.6]">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Уточняйте возможность выполнения конкретной задачи по вашему авто</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Работаем с легковыми автомобилями массового сегмента</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldTech mt-2 shrink-0"></span>
+              <span>Честная оценка объёма и сроков выполнения до начала работ</span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+
+      <!-- Единая аккуратная плашка под сеткой услуг -->
+      <div class="mt-8 bg-graphite border border-borderDark rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-sm sm:text-base text-lightSlate leading-[1.6]">
+          Нужно уточнить стоимость или свободное время на пост для вашего автомобиля? Позвоните нам напрямую.
+        </p>
+        <a data-phone-link href="tel:+79823127703" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emeraldTech hover:bg-emeraldHover text-deepBlack font-display font-bold text-xs sm:text-sm transition-all shrink-0">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span>Позвонить: <span data-phone-display>+7 (982) 312-77-03</span></span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. ПРИНЦИПЫ РАБОТЫ СИМ АВТО (ТЁМНЫЙ ГРАФИТ #181B1F + ВЕРХНИЙ АКЦЕНТ #00C875) -->
+  <section id="principles" class="py-16 sm:py-24 border-t border-borderDark bg-carbon">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-emeraldTech">Стандарты обслуживания</span>
+        <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-coldWhite">Принципы работы СИМ АВТО</h2>
+        <p class="mt-3 text-base text-lightSlate leading-[1.65]">
+          Прозрачный порядок работы на каждом этапе: вы заранее понимаете состояние автомобиля и согласовываете стоимость до начала ремонта.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Шаг 01 -->
+        <article class="bg-graphite border border-borderDark border-t-4 border-t-emeraldTech rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-cardDark">
+          <div>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-carbon border-2 border-emeraldTech text-emeraldTech font-display font-extrabold text-base mb-6">
+              01
+            </div>
+            <h3 class="font-display font-bold text-xl text-coldWhite leading-snug">
+              Точная диагностика без лишнего
+            </h3>
+            <p class="mt-4 text-base text-lightSlate leading-[1.65]">
+              Осматриваем автомобиль на яме и проверяем электронные системы, показываем реальное состояние узлов простым языком.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderDark">
+            <span class="text-xs font-semibold tracking-wide text-emeraldTech">Наглядный осмотр на яме</span>
+          </div>
+        </article>
+
+        <!-- Шаг 02 -->
+        <article class="bg-graphite border border-borderDark border-t-4 border-t-emeraldTech rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-cardDark">
+          <div>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-carbon border-2 border-emeraldTech text-emeraldTech font-display font-extrabold text-base mb-6">
+              02
+            </div>
+            <h3 class="font-display font-bold text-xl text-coldWhite leading-snug">
+              Согласование до начала работ
+            </h3>
+            <p class="mt-4 text-base text-lightSlate leading-[1.65]">
+              Заранее озвучиваем перечень работ и стоимость, разделяем срочный ремонт и плановые рекомендации.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderDark">
+            <span class="text-xs font-semibold tracking-wide text-emeraldTech">Без скрытых доплат</span>
+          </div>
+        </article>
+
+        <!-- Шаг 03 -->
+        <article class="bg-graphite border border-borderDark border-t-4 border-t-emeraldTech rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-cardDark">
+          <div>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-carbon border-2 border-emeraldTech text-emeraldTech font-display font-extrabold text-base mb-6">
+              03
+            </div>
+            <h3 class="font-display font-bold text-xl text-coldWhite leading-snug">
+              Аккуратность и порядок
+            </h3>
+            <p class="mt-4 text-base text-lightSlate leading-[1.65]">
+              Поддерживаем чистоту на рабочих постах и внимательно проверяем результат перед выдачей автомобиля.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderDark">
+            <span class="text-xs font-semibold tracking-wide text-emeraldTech">2 рабочих поста • г. Сим</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. БЛОК ПРЯМОЙ СВЯЗИ ПО ТЕЛЕФОНУ -->
+  <section id="call-cta" class="py-16 sm:py-24 border-t border-borderDark bg-graphite/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-graphite border border-borderDark border-l-4 border-l-emeraldTech rounded-3xl p-7 sm:p-12 lg:p-14 shadow-cardDark">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-carbon border border-emeraldTech/40 text-emeraldTech text-xs font-display font-bold uppercase tracking-wider mb-4">
+              Запись по телефону
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-coldWhite leading-tight">
+              Позвоните нам — подберём удобное время на пост и ответим на вопросы
+            </h2>
+            <p class="mt-4 text-base text-lightSlate leading-[1.65]">
+              г. Сим, ул. Железнодорожная, 75 • Удобный асфальтированный заезд в географическом центре города.
+            </p>
+          </div>
+
+          <!-- Правый блок с крупным номером и действиями -->
+          <div class="flex flex-col items-stretch sm:items-start lg:items-end gap-4 shrink-0">
+            <a data-phone-link href="tel:+79823127703" class="group text-left lg:text-right focus:outline-none">
+              <span class="block text-xs uppercase tracking-wider text-mutedSlate mb-1">Телефон автосервиса</span>
+              <span data-phone-display class="font-display font-extrabold text-2xl sm:text-3xl text-coldWhite group-hover:text-emeraldTech transition-colors">
+                +7 (982) 312-77-03
+              </span>
+            </a>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+              <a data-phone-link href="tel:+79823127703" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emeraldTech hover:bg-emeraldHover text-deepBlack font-display font-bold text-sm transition-all shadow-emeraldGlow">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                <span>Позвонить: <span data-phone-display>+7 (982) 312-77-03</span></span>
+              </a>
+
+              <button id="copyPhoneBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-graphiteLight hover:bg-white/10 border border-borderDark text-coldWhite font-semibold text-sm transition-all">
+                <svg class="w-4 h-4 text-emeraldTech shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>Скопировать номер</span>
+              </button>
+            </div>
+
+            <a data-yandex-link href="https://yandex.ru/maps/org/sim_avto/60717031096/?ll=57.695565%2C54.999573&z=16" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-emeraldTech hover:text-emeraldHover transition-colors pt-1">
+              <span>Открыть профиль СИМ АВТО в Яндекс Картах</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ЧАСТЫЕ ВОПРОСЫ (FAQ ACCORDION) -->
+  <section id="faq" class="py-16 sm:py-24 border-t border-borderDark bg-carbon">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-emeraldTech">Ответы на вопросы</span>
+        <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-coldWhite">Частые вопросы</h2>
+      </div>
+
+      <div class="space-y-3.5" id="faqAccordion">
+
+        <!-- Вопрос 1 -->
+        <div class="faq-item bg-graphite border border-borderDark rounded-2xl overflow-hidden transition-colors">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-display font-bold text-sm sm:text-base text-coldWhite">1. Какие автомобили вы принимаете на обслуживание?</span>
+            <span class="faq-icon w-8 h-8 rounded-lg bg-carbon border border-borderDark text-emeraldTech flex items-center justify-center shrink-0 transition-transform duration-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-base text-lightSlate leading-[1.65] border-t border-borderDark pt-4">
+            Обслуживаем легковые автомобили массового сегмента разных марок — отечественные модели и иномарки. Выполняем плановое ТО, замену моторного масла и фильтров, компьютерную диагностику, диагностику подвески и ремонт ходовой части.
+          </div>
+        </div>
+
+        <!-- Вопрос 2 -->
+        <div class="faq-item bg-graphite border border-borderDark rounded-2xl overflow-hidden transition-colors">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-display font-bold text-sm sm:text-base text-coldWhite">2. Нужна ли предварительная запись на 2 смотровые ямы?</span>
+            <span class="faq-icon w-8 h-8 rounded-lg bg-carbon border border-borderDark text-emeraldTech flex items-center justify-center shrink-0 transition-transform duration-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-base text-lightSlate leading-[1.65] border-t border-borderDark pt-4">
+            В сервисе работают 2 оборудованных поста (смотровые ямы), поэтому мы рекомендуем заранее позвонить по телефону <a data-phone-link href="tel:+79823127703" class="text-emeraldTech font-semibold hover:underline">+7 (982) 312-77-03</a> и выбрать удобное время, чтобы не ждать освобождения поста. По возможности принимаем и в день обращения.
+          </div>
+        </div>
+
+        <!-- Вопрос 3 -->
+        <div class="faq-item bg-graphite border border-borderDark rounded-2xl overflow-hidden transition-colors">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-display font-bold text-sm sm:text-base text-coldWhite">3. Как устроен подъезд к сервису на Железнодорожной, 75?</span>
+            <span class="faq-icon w-8 h-8 rounded-lg bg-carbon border border-borderDark text-emeraldTech flex items-center justify-center shrink-0 transition-transform duration-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-base text-lightSlate leading-[1.65] border-t border-borderDark pt-4">
+            Автосервис расположен в географическом центре Сима по адресу ул. Железнодорожная, 75. К боксам ведёт удобный асфальтированный заезд без сложных маневров — точку легко построить в Яндекс Навигаторе по координатам 54.999573, 57.695565.
+          </div>
+        </div>
+
+        <!-- Вопрос 4 -->
+        <div class="faq-item bg-graphite border border-borderDark rounded-2xl overflow-hidden transition-colors">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-display font-bold text-sm sm:text-base text-coldWhite">4. Согласовывается ли стоимость работ заранее?</span>
+            <span class="faq-icon w-8 h-8 rounded-lg bg-carbon border border-borderDark text-emeraldTech flex items-center justify-center shrink-0 transition-transform duration-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-base text-lightSlate leading-[1.65] border-t border-borderDark pt-4">
+            Да, обязательно. Сначала выполняем осмотр или диагностику, озвучиваем полный перечень необходимых работ и итоговую стоимость, и только после вашего подтверждения приступаем к ремонту.
+          </div>
+        </div>
+
+        <!-- Вопрос 5 -->
+        <div class="faq-item bg-graphite border border-borderDark rounded-2xl overflow-hidden transition-colors">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-display font-bold text-sm sm:text-base text-coldWhite">5. Можно ли посмотреть выявленные неисправности при диагностике?</span>
+            <span class="faq-icon w-8 h-8 rounded-lg bg-carbon border border-borderDark text-emeraldTech flex items-center justify-center shrink-0 transition-transform duration-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-base text-lightSlate leading-[1.65] border-t border-borderDark pt-4">
+            Да, мы наглядно показываем состояние узлов на смотровой яме (с соблюдением техники безопасности) и простым языком объясняем, какие детали требуют срочной замены, а какие ещё послужат.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. КОНТАКТЫ И СХЕМА ПРОЕЗДА -->
+                Челябинская область, Ашинский район, г. Сим, ул. Железнодорожная, 75
+              </p>
+              <p class="mt-2 text-sm text-lightSlate leading-[1.65]">
+                Географический центр города Сима, удобный асфальтированный заезд к 2 постам.
+              </p>
+            </div>
+
+            <!-- Телефон -->
+            <div class="p-4 rounded-2xl bg-carbon border border-borderDark flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-xs text-mutedSlate">Телефон для записи</span>
+                <a data-phone-link href="tel:+79823127703" data-phone-display class="font-display text-base sm:text-lg font-bold text-coldWhite hover:text-emeraldTech transition-colors">
+                  +7 (982) 312-77-03
+                </a>
+              </div>
+              <button id="copyPhoneContactsBtn" type="button" class="px-3.5 py-2 rounded-xl bg-graphiteLight hover:bg-white/10 border border-borderDark text-xs font-semibold text-coldWhite transition-colors shrink-0">
+                Копировать
+              </button>
+            </div>
+
+            <!-- Координаты -->
+            <div class="p-4 rounded-2xl bg-carbon border border-borderDark flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-xs text-mutedSlate">Координаты GPS</span>
+                <span class="font-mono text-sm sm:text-base font-semibold text-emeraldTech">54.999573, 57.695565</span>
+              </div>
+              <button id="copyCoordsBtn" type="button" class="px-3.5 py-2 rounded-xl bg-graphiteLight hover:bg-white/10 border border-borderDark text-xs font-semibold text-coldWhite transition-colors shrink-0">
+                Скопировать
+              </button>
+            </div>
+          </div>
+
+          <!-- Кнопки действий -->
+          <div class="space-y-3 pt-2">
+            <a data-phone-link href="tel:+79823127703" class="w-full py-3.5 px-5 rounded-xl bg-emeraldTech hover:bg-emeraldHover text-deepBlack font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-emeraldGlow">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>Позвонить: <span data-phone-display>+7 (982) 312-77-03</span></span>
+            </a>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a data-route-link href="https://yandex.ru/maps/?rtext=~54.999573%2C57.695565" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-graphiteLight hover:bg-white/10 border border-borderDark text-coldWhite font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                <span>Построить маршрут</span>
+              </a>
+              <a data-yandex-link href="https://yandex.ru/maps/org/sim_avto/60717031096/?ll=57.695565%2C54.999573&z=16" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-graphiteLight hover:bg-white/10 border border-borderDark text-coldWhite font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                <span>Карточка Яндекс Карт</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правый блок: Виджет Яндекс Карт -->
+        <div class="lg:col-span-7 bg-graphite border border-borderDark rounded-3xl overflow-hidden flex flex-col min-h-[380px] sm:min-h-[460px] shadow-cardDark">
+          <div class="px-5 py-3.5 bg-graphiteLight border-b border-borderDark flex items-center justify-between gap-2 text-xs text-lightSlate">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emeraldTech"></span>
+              <span class="font-medium text-coldWhite">Яндекс Карты • г. Сим, ул. Железнодорожная, 75</span>
+            </div>
+            <a data-yandex-link href="https://yandex.ru/maps/org/sim_avto/60717031096/?ll=57.695565%2C54.999573&z=16" target="_blank" rel="noopener noreferrer" class="text-emeraldTech hover:underline font-semibold">
+              Открыть карточку ↗
+            </a>
+          </div>
+
+          <div class="relative flex-1 w-full bg-carbon">
+            <iframe
+              data-map-embed
+              src="https://yandex.ru/map-widget/v1/?ll=57.695565%2C54.999573&z=16&oid=60717031096"
+              title="Автосервис СИМ АВТО на Яндекс Картах — г. Сим, ул. Железнодорожная, 75"
+              class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+              loading="lazy"
+              allowfullscreen="true">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ПОДВАЛ (FOOTER) -->
+  <footer class="border-t border-borderDark bg-carbon py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+
+        <!-- Логотип и адрес -->
+        <div class="space-y-3">
+          <a href="#top" class="inline-flex items-center gap-3">
+            <svg class="w-10 h-7 shrink-0" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 33L38 14C41 10 46 8 52 8H68C74 8 79 10 82 14L96 33" stroke="#00C875" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 31L23 33M107 31L97 33" stroke="#00C875" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M35 28H85" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M15 44C15 37 20 33 27 33H93C100 33 105 37 105 44V56C105 59 103 61 100 61H91C88 61 86 59 86 56V54H34V56C34 59 32 61 29 61H20C17 61 15 59 15 56V44Z" stroke="#00C875" stroke-width="4.5" stroke-linejoin="round"/>
+            </svg>
+            <span data-brand-name class="font-display font-extrabold text-lg text-coldWhite">СИМ АВТО</span>
+          </a>
+          <p class="text-sm text-lightSlate">
+            Челябинская область, Ашинский район, г. Сим, ул. Железнодорожная, 75
+          </p>
+        </div>
+
+        <!-- Правые действия в футере -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a data-phone-link href="tel:+79823127703" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emeraldTech hover:bg-emeraldHover text-deepBlack font-display font-bold text-xs transition-all">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span data-phone-display>+7 (982) 312-77-03</span>
+          </a>
+
+          <a data-yandex-link href="https://yandex.ru/maps/org/sim_avto/60717031096/?ll=57.695565%2C54.999573&z=16" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-graphite hover:bg-graphiteLight border border-borderDark text-xs font-semibold text-coldWhite transition-colors">
+            <span>Яндекс Карты ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-borderDark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-mutedSlate">
+        <span>© СИМ АВТО. Автосервис в г. Сим, ул. Железнодорожная, 75.</span>
+        <span>Телефон: +7 (982) 312-77-03 • Информация на сайте носит справочный характер.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ФИКСИРОВАННАЯ НИЖНЯЯ ПАНЕЛЬ БЫСТРОГО ЗВОНКА ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-carbon/95 backdrop-blur-md border-t border-borderDark px-4 py-2.5 flex items-center gap-2.5">
+    <a data-phone-link href="tel:+79823127703" class="flex-1 py-3 px-4 rounded-xl bg-emeraldTech text-deepBlack font-display font-bold text-xs flex items-center justify-center gap-2 shadow-emeraldGlow">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <a data-route-link href="https://yandex.ru/maps/?rtext=~54.999573%2C57.695565" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-graphiteLight border border-borderDark text-coldWhite font-semibold text-xs flex items-center justify-center">
+      Маршрут
+    </a>
+  </div>
+
+  <!-- СКРИПТ КОНФИГУРАЦИИ И ИНТЕРАКТИВНЫХ ЭЛЕМЕНТОВ -->
+  <script>
+    const SITE_CONFIG = {
+      brandName: 'СИМ АВТО',
+      phoneDisplay: '+7 (982) 312-77-03',
+      phoneRaw: '+79823127703',
+      address: 'Челябинская область, г. Сим, ул. Железнодорожная, 75',
+      yandexOrgUrl: 'https://yandex.ru/maps/org/sim_avto/60717031096/?ll=57.695565%2C54.999573&z=16',
+      yandexRouteUrl: 'https://yandex.ru/maps/?rtext=~54.999573%2C57.695565',
+      mapEmbedUrl: 'https://yandex.ru/map-widget/v1/?ll=57.695565%2C54.999573&z=16&oid=60717031096'
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Синхронизация данных из SITE_CONFIG по всем элементам страницы
+      document.querySelectorAll('[data-brand-name]').forEach(el => {
+        el.textContent = SITE_CONFIG.brandName;
+      });
+
+      document.querySelectorAll('[data-phone-display]').forEach(el => {
+        el.textContent = SITE_CONFIG.phoneDisplay;
+      });
+
+      document.querySelectorAll('[data-phone-link]').forEach(el => {
+        el.setAttribute('href', `tel:${SITE_CONFIG.phoneRaw}`);
+      });
+
+      document.querySelectorAll('[data-yandex-link]').forEach(el => {
+        el.setAttribute('href', SITE_CONFIG.yandexOrgUrl);
+      });
+
+      document.querySelectorAll('[data-route-link]').forEach(el => {
+        el.setAttribute('href', SITE_CONFIG.yandexRouteUrl);
+      });
+
+      document.querySelectorAll('[data-map-embed]').forEach(el => {
+        el.setAttribute('src', SITE_CONFIG.mapEmbedUrl);
+      });
+
+      // 2. Уведомление Toast и копирование в буфер обмена
+      const toastEl = document.getElementById('toast');
+      const toastTextEl = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastTextEl.textContent = message;
+        toastEl.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }, 3000);
+      }
+
+      function copyTextToClipboard(text, successMessage) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMessage);
+        } catch (err) {
+          showToast('Не удалось скопировать');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      ['heroCopyPhoneBtn', 'copyPhoneBtn', 'copyPhoneContactsBtn'].forEach(btnId => {
+        const btn = document.getElementById(btnId);
+        if (btn) {
+          btn.addEventListener('click', () => {
+            copyTextToClipboard(SITE_CONFIG.phoneDisplay, `Номер ${SITE_CONFIG.phoneDisplay} скопирован`);
+          });
+        }
+      });
+
+      const copyCoordsBtn = document.getElementById('copyCoordsBtn');
+      if (copyCoordsBtn) {
+        copyCoordsBtn.addEventListener('click', () => {
+          copyTextToClipboard('54.999573, 57.695565', 'Координаты 54.999573, 57.695565 скопированы');
+        });
+      }
+
+      // 3. Мобильное меню
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (forceClose || !isHidden) {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 4. Фильтрация услуг по категориям
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const serviceCards = document.querySelectorAll('.service-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-emeraldTech', 'text-deepBlack', 'font-bold', 'active');
+            b.classList.add('bg-graphite', 'text-lightSlate', 'font-semibold', 'border', 'border-borderDark');
+          });
+          btn.classList.remove('bg-graphite', 'text-lightSlate', 'font-semibold', 'border', 'border-borderDark');
+          btn.classList.add('bg-emeraldTech', 'text-deepBlack', 'font-bold', 'active');
+
+          serviceCards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 5. Аккордеон FAQ
+      const faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const content = item.querySelector('.faq-content');
+          const icon = item.querySelector('.faq-icon');
+          const isOpen = !content.classList.contains('hidden');
+
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.querySelector('.faq-content').classList.add('hidden');
+            other.querySelector('.faq-icon').classList.remove('rotate-180');
+            other.classList.remove('border-emeraldTech/60');
+          });
+
+          if (!isOpen) {
+            content.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+            item.classList.add('border-emeraldTech/60');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
